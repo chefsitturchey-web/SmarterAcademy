@@ -1,0 +1,30 @@
+/**
+ * Factoría de repositorios.
+ *
+ * Uso desde un Server Component:
+ *   const repos = await getRepos();
+ *   const cursos = await repos.cursos.listMine(userId);
+ *
+ * Centraliza la creación del cliente Supabase y la inyección,
+ * facilitando tests (basta con pasar un cliente mock al constructor).
+ */
+import { createClient } from "@/lib/supabase/server";
+import { CursosRepo } from "./cursos.repo";
+import { ClasesRepo } from "./clases.repo";
+import { MonedasRepo } from "./monedas.repo";
+import { RecomendacionesRepo } from "./recomendaciones.repo";
+import { AsistenciasRepo } from "./asistencias.repo";
+
+export async function getRepos() {
+  const supabase = await createClient();
+  return {
+    supabase,
+    cursos: new CursosRepo(supabase),
+    clases: new ClasesRepo(supabase),
+    monedas: new MonedasRepo(supabase),
+    recomendaciones: new RecomendacionesRepo(supabase),
+    asistencias: new AsistenciasRepo(supabase),
+  };
+}
+
+export type Repos = Awaited<ReturnType<typeof getRepos>>;
