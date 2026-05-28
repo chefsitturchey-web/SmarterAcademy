@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ Variables CSS para mantener paleta del prototipo ============ */
+:root {
+  --pink: #ff1f8f;
+  --pink-light: #ff5fb0;
+  --pink-soft: #ffe1ef;
+  --pink-bg: #fff5fa;
+  --blue: #2b6cf6;
+  --blue-soft: #dfe8fd;
+  --purple: #8b5cf6;
+  --purple-soft: #f3eafe;
+  --green: #10b981;
+  --green-soft: #d1fae5;
+  --yellow: #ffd23f;
+  --dark: #1a1033;
+  --gray: #6b6580;
+  --gray-light: #a8a3b8;
+  --border: #ede9f5;
+  --bg: #f7f5fb;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Fredoka", sans-serif;
+}
+
+/* Scrollbar minimal */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gray-light); }
+
+/* Animaciones reutilizables */
+@keyframes pulseHalo {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 31, 143, 0.55); }
+  50% { box-shadow: 0 0 0 12px rgba(255, 31, 143, 0); }
+}
+.pulse-halo { animation: pulseHalo 1.8s infinite; }
+
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+.wave { display: inline-block; transform-origin: 70% 70%; animation: wave 1.8s ease-in-out infinite; }
