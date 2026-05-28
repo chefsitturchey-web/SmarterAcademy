@@ -71,4 +71,54 @@ export class CursosRepo {
     if (error) throw error;
     return data ?? [];
   }
+
+  async listAll(): Promise<Curso[]> {
+    const { data, error } = await this.supabase
+      .from("cursos")
+      .select("*")
+      .order("nombre", { ascending: true });
+    if (error) throw error;
+    return data ?? [];
+  }
+
+  async create(args: {
+    nombre: string;
+    descripcion?: string;
+    programaId?: string;
+    docenteId?: string;
+    color?: string;
+    icon?: string;
+  }): Promise<string> {
+    const { data, error } = await this.supabase
+      .from("cursos")
+      .insert({
+        nombre: args.nombre,
+        descripcion: args.descripcion ?? null,
+        programa_id: args.programaId ?? null,
+        docente_id: args.docenteId ?? null,
+        color: args.color ?? "#ff1f8f",
+        icon: args.icon ?? "book",
+        activo: true,
+      })
+      .select("id")
+      .single();
+    if (error) throw error;
+    return data!.id as string;
+  }
+
+  async update(id: string, patch: Partial<{
+    nombre: string;
+    descripcion: string | null;
+    programa_id: string | null;
+    docente_id: string | null;
+    color: string;
+    icon: string;
+    activo: boolean;
+  }>): Promise<void> {
+    const { error } = await this.supabase
+      .from("cursos")
+      .update(patch)
+      .eq("id", id);
+    if (error) throw error;
+  }
 }
