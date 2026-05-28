@@ -31,7 +31,7 @@ export function BancoSection() {
                   alt={m.nombre}
                   width={60}
                   height={60}
-                  className="h-15 w-15 flex-shrink-0 object-contain transition-transform group-hover:scale-110"
+                  className="h-14 w-14 flex-shrink-0 object-contain"
                 />
                 <div className="min-w-0">
                   <div className="font-display text-base font-bold text-ink">{m.nombre}</div>
