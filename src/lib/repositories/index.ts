@@ -14,6 +14,8 @@ import { ClasesRepo } from "./clases.repo";
 import { MonedasRepo } from "./monedas.repo";
 import { RecomendacionesRepo } from "./recomendaciones.repo";
 import { AsistenciasRepo } from "./asistencias.repo";
+import { UsuariosRepo } from "./usuarios.repo";
+import { ConsultasRepo } from "./consultas.repo";
 
 export async function getRepos() {
   const supabase = await createClient();
@@ -24,6 +26,8 @@ export async function getRepos() {
     monedas: new MonedasRepo(supabase),
     recomendaciones: new RecomendacionesRepo(supabase),
     asistencias: new AsistenciasRepo(supabase),
+    usuarios: new UsuariosRepo(supabase),
+    consultas: new ConsultasRepo(supabase),
   };
 }
 
