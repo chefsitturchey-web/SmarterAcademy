@@ -39,6 +39,25 @@ export class ClasesRepo {
     return (data ?? []) as unknown as ClaseConCurso[];
   }
 
+  async listByCurso(cursoId: string): Promise<Clase[]> {
+    const { data, error } = await this.supabase
+      .from("clases")
+      .select("*")
+      .eq("curso_id", cursoId)
+      .order("fecha_inicio", { ascending: true });
+    if (error) throw error;
+    return (data ?? []) as Clase[];
+  }
+
+  async getById(id: string): Promise<Clase | null> {
+    const { data } = await this.supabase
+      .from("clases")
+      .select("*")
+      .eq("id", id)
+      .single<Clase>();
+    return data;
+  }
+
   async semanaForDocente(docenteId: string): Promise<ClaseConCurso[]> {
     const inicioSemana = new Date();
     const fin = new Date();

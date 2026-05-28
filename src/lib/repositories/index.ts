@@ -16,6 +16,8 @@ import { RecomendacionesRepo } from "./recomendaciones.repo";
 import { AsistenciasRepo } from "./asistencias.repo";
 import { UsuariosRepo } from "./usuarios.repo";
 import { ConsultasRepo } from "./consultas.repo";
+import { MaterialesRepo } from "./materiales.repo";
+import { AutoevaluacionesRepo } from "./autoevaluaciones.repo";
 
 export async function getRepos() {
   const supabase = await createClient();
@@ -28,6 +30,8 @@ export async function getRepos() {
     asistencias: new AsistenciasRepo(supabase),
     usuarios: new UsuariosRepo(supabase),
     consultas: new ConsultasRepo(supabase),
+    materiales: new MaterialesRepo(supabase),
+    autoevaluaciones: new AutoevaluacionesRepo(supabase),
   };
 }
 
