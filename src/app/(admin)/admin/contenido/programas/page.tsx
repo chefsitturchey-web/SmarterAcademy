@@ -35,7 +35,7 @@ export default async function ProgramasContenidoPage() {
 
       <div className="mb-5">
         <CollapsablePanel label="+ Crear programa" title="Nuevo programa">
-          {(close) => <CrearProgramaForm defaultOrden={nextOrden} onClose={close} />}
+          <CrearProgramaForm defaultOrden={nextOrden} />
         </CollapsablePanel>
       </div>
 

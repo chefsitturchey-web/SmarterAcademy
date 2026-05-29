@@ -1,12 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { Button } from "@/components/ui/Button";
 
 /**
  * Wrapper genérico para los formularios de creación del CMS.
- * Renderiza un botón compacto que abre un panel con el form dentro.
+ *
+ * El form hijo puede pedir `useCollapsableClose()` para llamar a
+ * close() (p.ej. desde un botón Cancelar o tras un submit exitoso).
+ * Usamos Context y NO función-as-children porque eso último no se
+ * puede serializar en el boundary Server → Client en RSC.
  */
+const CloseCtx = createContext<() => void>(() => {});
+
+export function useCollapsableClose() {
+  return useContext(CloseCtx);
+}
+
 export function CollapsablePanel({
   label,
   title,
@@ -14,7 +24,7 @@ export function CollapsablePanel({
 }: {
   label: string;
   title: string;
-  children: (close: () => void) => React.ReactNode;
+  children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -35,7 +45,7 @@ export function CollapsablePanel({
           ✕ Cerrar
         </button>
       </div>
-      {children(close)}
+      <CloseCtx.Provider value={close}>{children}</CloseCtx.Provider>
     </div>
   );
 }

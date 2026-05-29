@@ -5,15 +5,11 @@ import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Button } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Alert";
+import { useCollapsableClose } from "../_components/CollapsablePanel";
 import { crearTestimonioAction, type CrearState } from "./actions";
 
-export function CrearTestimonioForm({
-  defaultOrden,
-  onClose,
-}: {
-  defaultOrden: number;
-  onClose: () => void;
-}) {
+export function CrearTestimonioForm({ defaultOrden }: { defaultOrden: number }) {
+  const onClose = useCollapsableClose();
   const [state, formAction, pending] = useActionState<CrearState, FormData>(
     crearTestimonioAction,
     {}

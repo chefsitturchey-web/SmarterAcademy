@@ -34,7 +34,7 @@ export default async function MaterialesContenidoPage() {
 
       <div className="mb-5">
         <CollapsablePanel label="+ Publicar material" title="Nuevo material gratis">
-          {(close) => <CrearMaterialForm defaultOrden={nextOrden} onClose={close} />}
+          <CrearMaterialForm defaultOrden={nextOrden} />
         </CollapsablePanel>
       </div>
 

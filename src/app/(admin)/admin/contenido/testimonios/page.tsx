@@ -35,7 +35,7 @@ export default async function TestimoniosContenidoPage() {
 
       <div className="mb-5">
         <CollapsablePanel label="+ Crear testimonio" title="Nuevo testimonio">
-          {(close) => <CrearTestimonioForm defaultOrden={nextOrden} onClose={close} />}
+          <CrearTestimonioForm defaultOrden={nextOrden} />
         </CollapsablePanel>
       </div>
 

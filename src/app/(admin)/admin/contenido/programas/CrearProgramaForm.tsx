@@ -6,15 +6,11 @@ import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
 import { Button } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Alert";
+import { useCollapsableClose } from "../_components/CollapsablePanel";
 import { crearProgramaAction, type CrearState } from "./actions";
 
-export function CrearProgramaForm({
-  defaultOrden,
-  onClose,
-}: {
-  defaultOrden: number;
-  onClose: () => void;
-}) {
+export function CrearProgramaForm({ defaultOrden }: { defaultOrden: number }) {
+  const onClose = useCollapsableClose();
   const [state, formAction, pending] = useActionState<CrearState, FormData>(
     crearProgramaAction,
     {}
