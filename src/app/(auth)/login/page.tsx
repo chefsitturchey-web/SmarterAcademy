@@ -13,7 +13,17 @@ export default function LoginPage({
     <div className="grid min-h-screen md:grid-cols-2">
       {/* Branding */}
       <aside className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-pink via-purple to-blue p-10 text-white">
-        <Link href="/" className="inline-block">
+        {/* Glow ambient atrás del mascot */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.18), transparent 55%)",
+          }}
+        />
+
+        <Link href="/" className="relative inline-block">
           <div className="inline-block rounded-2xl bg-white p-2">
             <Image src="/recursos/logo.png" alt="SMARTER" width={120} height={48} className="h-12 w-auto" />
           </div>
@@ -25,7 +35,7 @@ export default function LoginPage({
             alt="Mascota SMARTER"
             width={420}
             height={420}
-            className="mx-auto drop-shadow-[0_20px_40px_rgba(0,0,0,0.25)]"
+            className="mascot-float mx-auto drop-shadow-[0_20px_40px_rgba(0,0,0,0.25)]"
             priority
           />
         </div>

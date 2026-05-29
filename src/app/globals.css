@@ -61,3 +61,70 @@ body {
   50% { transform: rotate(10deg); }
 }
 .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 1.8s ease-in-out infinite; }
+
+@keyframes skeleton {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes mascotFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+.mascot-float { animation: mascotFloat 4.5s ease-in-out infinite; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.4s ease-out forwards; }
+
+/* Stagger helper: aplicar con --i estilo inline */
+.stagger-fade > * {
+  opacity: 0;
+  animation: fadeUp 0.45s ease-out forwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Float ambiental para decoraciones del hero (sube/baja + rotación sutil).
+   Cada decoración usa una de las variantes con delay para no sincronizarse. */
+@keyframes floatDeco {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(8deg); }
+}
+.float-deco { animation: floatDeco 6s ease-in-out infinite; }
+.float-deco.delay-1 { animation-delay: 1.5s; }
+.float-deco.delay-2 { animation-delay: 3s; }
+.float-deco.delay-3 { animation-delay: 4.5s; }
+
+/* Pulse ring para el dot del badge "Inscripciones abiertas". */
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(255, 31, 143, 0.2); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 31, 143, 0); }
+}
+.pulse-dot { animation: pulseDot 1.8s ease-in-out infinite; }
+
+/* Llenado de barra de progreso animada (con --pct como variable inline). */
+@keyframes fillBarTo {
+  to { width: var(--pct, 0%); }
+}
+.fill-bar {
+  width: 0%;
+  animation: fillBarTo 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.4s forwards;
+}
+
+/* Halo expandiéndose (botón flotante WhatsApp). */
+@keyframes ringPulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+  100% { box-shadow: 0 0 0 22px rgba(37, 211, 102, 0); }
+}
+.ring-pulse { animation: ringPulse 2s ease-out infinite; }
+
+/* Accesibilidad: respeta usuarios que prefieren menos movimiento. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+}

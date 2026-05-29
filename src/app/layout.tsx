@@ -1,10 +1,19 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { Toaster } from "@/components/ui/Toaster";
 
 export const metadata: Metadata = {
-  title: "Academia SMARTER",
+  title: {
+    default: "Academia SMARTER",
+    template: "%s · Academia SMARTER",
+  },
   description: "Creando mentes brillantes, hoy y siempre.",
+};
+
+export const viewport: Viewport = {
   themeColor: "#ff1f8f",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -24,7 +33,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         React hidrate, generando un mismatch SSR/CSR. La supresión solo aplica
         al elemento <body> en sí, no a sus hijos.
       */}
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        <Toaster />
+      </body>
     </html>
   );
 }

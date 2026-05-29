@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useActionState, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useActionState } from "react";
+import { toast } from "sonner";
 import { Select } from "@/components/ui/Select";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Button } from "@/components/ui/Button";
-import { Alert } from "@/components/ui/Alert";
 import { MONEDA_AVATAR, MONEDA_LABEL } from "@/lib/constants/monedas";
 import type { MonedaTipo } from "@/types/database";
 import { asignarMonedasAction, type AsignarState } from "../actions";
@@ -23,12 +24,22 @@ export function AsignarForm({ alumnos }: Props) {
     {}
   );
   const [tipo, setTipo] = useState<MonedaTipo>("circulo");
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Notificar resultado y resetear el form al success
+  useEffect(() => {
+    if (state.ok) {
+      toast.success(`Moneda ${MONEDA_LABEL[tipo]} entregada`);
+      formRef.current?.reset();
+    } else if (state.error) {
+      toast.error(state.error);
+    }
+    // Solo reaccionamos al cambio del state, no del tipo
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state]);
 
   return (
-    <form action={formAction} className="space-y-4">
-      {state.ok && <Alert variant="success">Moneda asignada correctamente.</Alert>}
-      {state.error && <Alert variant="error">{state.error}</Alert>}
-
+    <form ref={formRef} action={formAction} className="space-y-4">
       <Select
         name="alumno_id"
         label="Alumno"
@@ -52,11 +63,17 @@ export function AsignarForm({ alumnos }: Props) {
                 className={
                   "flex flex-col items-center gap-1 rounded-2xl border-[1.5px] p-3 transition-all " +
                   (active
-                    ? "border-pink bg-pink-soft shadow-sm"
+                    ? "border-pink bg-pink-soft shadow-sm scale-[1.02]"
                     : "border-border bg-canvas hover:border-pink-soft")
                 }
               >
-                <Image src={MONEDA_AVATAR[t]} alt={MONEDA_LABEL[t]} width={48} height={48} className="h-12 w-12 object-contain" />
+                <Image
+                  src={MONEDA_AVATAR[t]}
+                  alt={MONEDA_LABEL[t]}
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 object-contain"
+                />
                 <span className="text-xs font-bold">{MONEDA_LABEL[t]}</span>
               </button>
             );

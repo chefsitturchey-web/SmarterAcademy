@@ -1,5 +1,6 @@
 import { getRepos } from "@/lib/repositories";
 import { Icon } from "@/components/ui/IconSprite";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionTag, SectionTitle, SectionSubtitle, SectionHead } from "./SectionTag";
 
 const DEFAULT_TESTIMONIOS = [
@@ -29,20 +30,20 @@ export async function TestimoniosSection() {
   return (
     <section id="testimonios" className="bg-canvas py-20">
       <div className="mx-auto max-w-7xl px-6">
-        <SectionHead>
-          <SectionTag icon="i-star">Padres y alumnos</SectionTag>
-          <SectionTitle>Esto dicen las familias SMARTER</SectionTitle>
-          <SectionSubtitle>
-            Resultados reales de quienes confiaron en nosotros para acompañar el aprendizaje de sus hijos.
-          </SectionSubtitle>
-        </SectionHead>
+        <Reveal>
+          <SectionHead>
+            <SectionTag icon="i-star">Padres y alumnos</SectionTag>
+            <SectionTitle>Esto dicen las familias SMARTER</SectionTitle>
+            <SectionSubtitle>
+              Resultados reales de quienes confiaron en nosotros para acompañar el aprendizaje de sus hijos.
+            </SectionSubtitle>
+          </SectionHead>
+        </Reveal>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.slice(0, 6).map((t, i) => (
-            <article
-              key={t.nombre + i}
-              className="rounded-3xl border-[1.5px] border-border bg-white p-7 transition-all hover:-translate-y-1 hover:shadow-md"
-            >
+            <Reveal key={t.nombre + i} index={i}>
+              <article className="h-full rounded-3xl border-[1.5px] border-border bg-white p-7 transition-all hover:-translate-y-1 hover:shadow-md">
               <div className="flex gap-1 text-yellow">
                 {[...Array(5)].map((_, j) => (
                   <Icon key={j} name="i-star" className="h-4 w-4" />
@@ -61,6 +62,7 @@ export async function TestimoniosSection() {
                 </div>
               </footer>
             </article>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -24,6 +24,7 @@ import {
   TestimoniosRepo,
 } from "./contenido.repo";
 import { InscripcionesRepo } from "./inscripciones.repo";
+import { CanjesRepo } from "./canjes.repo";
 
 export async function getRepos() {
   const supabase = await createClient();
@@ -42,6 +43,7 @@ export async function getRepos() {
     materialesPublicos: new MaterialesPublicosRepo(supabase),
     testimonios: new TestimoniosRepo(supabase),
     inscripciones: new InscripcionesRepo(supabase),
+    canjes: new CanjesRepo(supabase),
   };
 }
 

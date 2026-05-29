@@ -37,3 +37,6 @@ next-env.d.ts
 # Supabase local
 supabase/.branches/
 supabase/.temp/
+
+# AI assistant context (no commitear, solo local)
+CLAUDE.md

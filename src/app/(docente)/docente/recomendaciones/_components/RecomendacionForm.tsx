@@ -1,11 +1,11 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
+import { toast } from "sonner";
 import { Select } from "@/components/ui/Select";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Button } from "@/components/ui/Button";
-import { Alert } from "@/components/ui/Alert";
 import { publicarRecomendacionAction, type RecomendacionState } from "../actions";
 
 interface Props {
@@ -19,16 +19,21 @@ export function RecomendacionForm({ alumnos, cursos, defaultSemana }: Props) {
     publicarRecomendacionAction,
     {}
   );
+  const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    if (state.ok) {
+      toast.success("Recomendación publicada", {
+        description: "El alumno la verá en su portal al refrescar.",
+      });
+      formRef.current?.reset();
+    } else if (state.error) {
+      toast.error(state.error);
+    }
+  }, [state]);
 
   return (
-    <form action={formAction} className="space-y-4">
-      {state.ok && (
-        <Alert variant="success">
-          Recomendación publicada. El alumno la verá en su portal.
-        </Alert>
-      )}
-      {state.error && <Alert variant="error">{state.error}</Alert>}
-
+    <form ref={formRef} action={formAction} className="space-y-4">
       <Select
         name="alumno_id"
         label="Alumno"
@@ -44,7 +49,13 @@ export function RecomendacionForm({ alumnos, cursos, defaultSemana }: Props) {
           placeholder="General (sin curso)"
           options={cursos.map((c) => ({ value: c.id, label: c.nombre }))}
         />
-        <Input name="semana_inicio" type="date" label="Semana del" defaultValue={defaultSemana} required />
+        <Input
+          name="semana_inicio"
+          type="date"
+          label="Semana del"
+          defaultValue={defaultSemana}
+          required
+        />
       </div>
 
       <Textarea

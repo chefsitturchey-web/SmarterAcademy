@@ -19,36 +19,41 @@ export class CursosRepo {
   constructor(private readonly supabase: SupabaseClient) {}
 
   async listMine(alumnoId: string): Promise<CursoConProgreso[]> {
-    const { data, error } = await this.supabase
+    // 1) Cursos en los que el alumno está inscrito
+    const { data: insc, error: inscErr } = await this.supabase
       .from("inscripciones")
-      .select(
-        `
-        curso:cursos (
-          id, nombre, descripcion, programa_id, docente_id,
-          color, icon, activo, created_at
-        ),
-        clases:cursos!inner(
-          clases(id, estado)
-        )
-      `
-      )
+      .select(`curso:cursos!inner(*)`)
       .eq("alumno_id", alumnoId);
+    if (inscErr) throw inscErr;
 
-    if (error) throw error;
+    type InscRow = { curso: Curso };
+    const cursos = ((insc ?? []) as unknown as InscRow[]).map((r) => r.curso);
+    if (cursos.length === 0) return [];
 
-    // Aplanar y calcular progreso por curso
-    return (data ?? []).map((row): CursoConProgreso => {
-      const curso = (row as { curso: Curso }).curso;
-      const clases =
-        ((row as unknown as { clases: { clases: { estado: string }[] }[] })
-          .clases?.[0]?.clases ?? []);
-      const total = clases.length;
-      const done = clases.filter((c) => c.estado === "terminada").length;
+    // 2) Estado de las clases de esos cursos (1 sola query batch)
+    const cursoIds = cursos.map((c) => c.id);
+    const { data: clases, error: clasesErr } = await this.supabase
+      .from("clases")
+      .select("curso_id, estado")
+      .in("curso_id", cursoIds);
+    if (clasesErr) throw clasesErr;
+
+    // 3) Agregar conteo por curso en memoria
+    const agg = new Map<string, { total: number; done: number }>();
+    ((clases ?? []) as { curso_id: string; estado: string }[]).forEach((c) => {
+      const cur = agg.get(c.curso_id) ?? { total: 0, done: 0 };
+      cur.total += 1;
+      if (c.estado === "terminada") cur.done += 1;
+      agg.set(c.curso_id, cur);
+    });
+
+    return cursos.map((curso): CursoConProgreso => {
+      const a = agg.get(curso.id) ?? { total: 0, done: 0 };
       return {
         ...curso,
-        total_clases: total,
-        clases_terminadas: done,
-        porcentaje: total === 0 ? 0 : Math.round((done / total) * 100),
+        total_clases: a.total,
+        clases_terminadas: a.done,
+        porcentaje: a.total === 0 ? 0 : Math.round((a.done / a.total) * 100),
       };
     });
   }
