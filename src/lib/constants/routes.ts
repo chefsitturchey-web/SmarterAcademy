@@ -19,6 +19,7 @@ export const ROUTES = {
 
   // docente
   docente: "/docente",
+  docenteAlumnos: "/docente/alumnos",
   docenteAsistencia: "/docente/asistencia",
   docenteMonedas: "/docente/monedas",
   docenteRecomendaciones: "/docente/recomendaciones",

@@ -32,6 +32,7 @@ function getNavForRole(role: UserRole): { primary: NavItem[]; secondary: NavItem
     return {
       primary: [
         { href: ROUTES.docente, label: "Inicio", icon: "i-home" },
+        { href: ROUTES.docenteAlumnos, label: "Mis alumnos", icon: "i-user" },
         { href: ROUTES.docenteAsistencia, label: "Asistencia", icon: "i-check" },
         { href: ROUTES.docenteMonedas, label: "Monedas SMARTER", icon: "i-trophy" },
         { href: ROUTES.docenteRecomendaciones, label: "Recomendaciones", icon: "i-spark" },
