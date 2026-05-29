@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils/cn";
 import { Icon, type IconName } from "@/components/ui/IconSprite";
 import { ROUTES } from "@/lib/constants/routes";
 import type { UserRole } from "@/types/database";
+import { logoutAction } from "@/lib/auth/logoutAction";
 
 interface NavItem {
   href: string;
@@ -117,7 +118,7 @@ export function Sidebar({
 
         <div className="mt-auto">
           <UserCard name={userName} subtitle={userSubtitle} initials={userInitials} />
-          <form action="/api/auth/logout" method="POST">
+          <form action={logoutAction}>
             <button
               type="submit"
               className="mt-2 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-muted transition-colors hover:bg-pink-soft hover:text-pink"

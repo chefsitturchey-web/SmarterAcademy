@@ -4,7 +4,7 @@ import { canAccess, ROLE_HOME } from "@/lib/constants/roles";
 import { ROUTES } from "@/lib/constants/routes";
 import type { UserRole } from "@/types/database";
 
-const PUBLIC_PATHS = ["/", "/login", "/api/public", "/recursos"];
+const PUBLIC_PATHS = ["/", "/login", "/api/public", "/api/debug", "/recursos"];
 
 function isPublic(pathname: string) {
   return PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/"));
