@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getRepos } from "@/lib/repositories";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card } from "@/components/ui/Card";
@@ -93,13 +94,21 @@ export default async function CursosAdminPage() {
                         </span>
                       </Td>
                       <Td className="text-right">
-                        <form action={toggleCursoActivoAction} className="inline">
-                          <input type="hidden" name="id" value={c.id} />
-                          <input type="hidden" name="activo" value={String(c.activo)} />
-                          <Button type="submit" variant="ghost" size="sm">
-                            {c.activo ? "Desactivar" : "Reactivar"}
-                          </Button>
-                        </form>
+                        <div className="inline-flex gap-2">
+                          <Link
+                            href={`/admin/cursos/${c.id}/alumnos`}
+                            className="inline-flex items-center justify-center gap-1 rounded-xl bg-pink-soft px-3 py-2 text-xs font-bold text-pink transition-colors hover:bg-pink hover:text-white"
+                          >
+                            Gestionar alumnos
+                          </Link>
+                          <form action={toggleCursoActivoAction} className="inline">
+                            <input type="hidden" name="id" value={c.id} />
+                            <input type="hidden" name="activo" value={String(c.activo)} />
+                            <Button type="submit" variant="ghost" size="sm">
+                              {c.activo ? "Desactivar" : "Reactivar"}
+                            </Button>
+                          </form>
+                        </div>
                       </Td>
                     </tr>
                   );
