@@ -27,8 +27,10 @@ async function requireStaff() {
 }
 
 /**
- * Crea el usuario en auth.users (via service role) y luego inserta el
- * perfil en public.usuarios. Las dos partes deben tener el mismo UUID.
+ * Crea el usuario en auth.users con metadata. El trigger
+ * `handle_new_user` (migration 0003) se encarga de crear
+ * automáticamente la fila correspondiente en public.usuarios con el
+ * mismo UUID, role, nombres, apellidos, grado y telefono.
  */
 export async function crearUsuarioAction(
   _prev: CrearUsuarioState,
@@ -43,32 +45,20 @@ export async function crearUsuarioAction(
   const { email, password, role, nombres, apellidos, grado, telefono } = parsed.data;
 
   const admin = createAdminClient();
-  const { data: created, error: createErr } = await admin.auth.admin.createUser({
+  const { error: createErr } = await admin.auth.admin.createUser({
     email,
     password,
     email_confirm: true,
-    user_metadata: { nombres, apellidos, role },
-  });
-  if (createErr || !created.user) {
-    return { error: createErr?.message ?? "No se pudo crear el usuario" };
-  }
-
-  const repos = await getRepos();
-  try {
-    await repos.usuarios.insertProfile({
-      id: created.user.id,
-      email,
+    user_metadata: {
       nombres,
       apellidos,
       role,
-      grado,
-      telefono,
-    });
-  } catch (e) {
-    // Rollback: eliminar el auth.user si falla el perfil
-    await admin.auth.admin.deleteUser(created.user.id);
-    console.error("[crearUsuario] profile insert failed", e);
-    return { error: "No se pudo guardar el perfil. Reintenta." };
+      grado: grado ?? "",
+      telefono: telefono ?? "",
+    },
+  });
+  if (createErr) {
+    return { error: createErr.message };
   }
 
   revalidatePath("/admin/usuarios");

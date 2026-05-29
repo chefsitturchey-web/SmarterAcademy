@@ -94,7 +94,11 @@ En el dashboard de Supabase → SQL Editor → ejecutar en orden:
 
 1. `supabase/migrations/0001_initial_schema.sql`
 2. `supabase/migrations/0002_rls_policies.sql`
-3. `supabase/seed.sql` (opcional, datos demo)
+3. `supabase/migrations/0003_user_signup_trigger.sql` (auto-crea el
+   perfil en `public.usuarios` cuando se crea un usuario en
+   `auth.users`; elimina el bug de "vuelve al login después de
+   ingresar")
+4. `supabase/seed.sql` (opcional, datos demo)
 
 O con Supabase CLI:
 
@@ -106,7 +110,19 @@ npx supabase db push
 
 ### 5. Crear usuarios de prueba
 
-Desde Supabase → Authentication → Users → **Add user** (Create new user) y luego en SQL Editor:
+**Con la migración `0003` aplicada** (recomendado), basta con crear
+el usuario desde Supabase → Authentication → Users → **Add user**.
+El trigger crea automáticamente la fila en `public.usuarios` con
+rol `alumno_virtual` por defecto.
+
+Para elevar a otro rol:
+
+```sql
+update usuarios set role = 'admin'
+where email = 'tu@academiasmarter.com';
+```
+
+**Sin el trigger** (no recomendado), hay que insertar el perfil a mano:
 
 ```sql
 insert into usuarios (id, email, nombres, apellidos, role, grado, activo)
