@@ -58,6 +58,35 @@ export class ClasesRepo {
     return data;
   }
 
+  /**
+   * Clases del alumno en una semana específica (lunes 00:00 a domingo 23:59).
+   * Devuelve también el curso join'd para pintar el grid con el color.
+   */
+  async weekForAlumno(alumnoId: string, weekStart: Date): Promise<ClaseConCurso[]> {
+    const start = new Date(weekStart);
+    start.setHours(0, 0, 0, 0);
+    const end = new Date(start);
+    end.setDate(end.getDate() + 7);
+
+    const inscritos = await this.supabase
+      .from("inscripciones")
+      .select("curso_id")
+      .eq("alumno_id", alumnoId);
+    const cursoIds = (inscritos.data ?? []).map((i) => i.curso_id as string);
+    if (cursoIds.length === 0) return [];
+
+    const { data, error } = await this.supabase
+      .from("clases")
+      .select(`*, curso:cursos!inner(id, nombre, color)`)
+      .in("curso_id", cursoIds)
+      .gte("fecha_inicio", start.toISOString())
+      .lt("fecha_inicio", end.toISOString())
+      .order("fecha_inicio");
+
+    if (error) throw error;
+    return (data ?? []) as unknown as ClaseConCurso[];
+  }
+
   async semanaForDocente(docenteId: string): Promise<ClaseConCurso[]> {
     const inicioSemana = new Date();
     const fin = new Date();
